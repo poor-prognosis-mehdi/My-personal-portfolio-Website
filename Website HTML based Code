@@ -1,0 +1,221 @@
+<button class="btn blue" onclick="openModal('about')">
+            <span class="icon">👤</span>
+            About Me
+        </button>
+
+        <button class="btn green" onclick="openExternal('https://t.me/poor_prognosis_mehdi')">
+            <span class="icon">📱</span>
+            Contact Me
+        </button>
+
+        <button class="btn purple" onclick="openExternal('https://linktr.ee/mohammadmehdidaghighian')">
+            <span class="icon">🪪</span>
+            My Card
+        </button>
+
+        <button class="btn red" onclick="openModal('question')">
+            <span class="icon">✉️</span>
+            Personal Message
+        </button>
+
+    </div>
+
+
+    <div class="section-title">Viral Diseases</div>
+
+    <div class="grid">
+
+        <button class="btn orange" onclick="openExternal('https://youtu.be/pyihsgc209Q?si=LndSEasvzrDPtw33')">
+            <span class="icon">🦠</span>
+            HPV
+        </button>
+
+        <button class="btn cyan" onclick="openExternal('https://youtu.be/OQnX8u9Y6e0?si=VxWfXW1Yy58pBXa-')">
+            <span class="icon">🧬</span>
+            HIV
+        </button>
+
+        <button class="btn blue" onclick="openExternal('https://youtu.be/0jrHRv2pJXQ?si=O9cSCQfYP6szW3qT')">
+            <span class="icon">🧫</span>
+            HBV
+        </button>
+
+        <button class="btn pink" onclick="openExternal('https://youtu.be/PaLu2K18jpk?si=oKhJjetv6jhKupoh')">
+            <span class="icon">🔬</span>
+            HSV
+        </button>
+
+        <button class="btn dark full" onclick="openModal('tests')">
+            <span class="icon">🧪</span>
+            STD Tests
+        </button>
+
+        <button class="btn purple full" onclick="openModal('sites')">
+            <span class="icon">🌐</span>
+            Trusted Medical Websites
+        </button>
+
+    </div>
+
+    <div class="footer">
+        © Mohammad Mehdi Daghighian
+    </div>
+
+</div>
+
+
+<!-- Modal -->
+<div class="modal" id="modal" onclick="closeOutside(event)">
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle"></h2>
+
+            <button class="close" onclick="closeModal()">×</button>
+        </div>
+
+        <div class="content" id="modalContent"></div>
+
+    </div>
+</div>
+
+
+<script>
+
+    const contents = {
+
+        about: {
+            title: "👤 About Me",
+            html: 
+                <p>
+                    سلام دوست عزیز 👋
+                </p>
+
+                <p>
+                    من محمد مهدی دقیقیان هستم؛ دانش‌آموخته کارشناسی علوم آزمایشگاهی
+                    از دانشگاه علوم پزشکی جندی‌شاپور اهواز و هم‌اکنون دانشجوی
+                    کارشناسی ارشد ویروس‌شناسی پزشکی دانشگاه علوم پزشکی جندی‌شاپور اهواز هستم.
+                </p>
+
+                <p>
+                    در این صفحه می‌تونی مطالب و منابع مرتبط با بیماری‌های ویروسی
+                    و سلامت جنسی رو مشاهده کنی.
+                </p>
+
+                <p>
+                    اگر سوالی درباره بیماری‌های ویروسی داری، می‌تونی از طریق
+                    بخش «ارتباط با من» با من در تماس باشی.
+                </p>
+            
+        },
+
+        question: {
+            title: "✉️ Personal Message",
+            html: 
+                <p>
+                    برای ارسال پیام شخصی یا پرسیدن سوال، از طریق Telegram
+                    با من در ارتباط باش.
+                </p>
+
+                <a class="site-link"
+                   href="https://t.me/poor_prognosis_mehdi"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    📱 ورود به Telegram
+                </a>
+            
+        },
+
+        tests: {
+            title: "🧪 STD Tests",
+            html: 
+                <h3>🔹 HPV</h3>
+                <p>HPV DNA / PAP Smear</p>
+
+                <h3>🔹 HIV</h3>
+                <p>HIV Ag/Ab, P24 / HIV PCR / Western Blot</p>
+
+                <h3>🔹 HBV</h3>
+                <p>HBsAg / HBV DNA Test</p>
+            
+        },
+
+        sites: {
+            title: "🌐 Trusted Medical Websites",
+            html: 
+                <a class="site-link"
+                   href="https://www.cdc.gov/std/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span class="sticker">🦠</span> 🇺🇸 CDC — Centers for Disease Control and Prevention
+                </a>
+
+                <a class="site-link"
+                   href="https://www.who.int/health-topics/sexually-transmitted-infections"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    🌍 WHO — World Health Organization
+                </a>
+
+                <a class="site-link"
+                   href="https://www.mayoclinic.org/diseases-conditions/sexually-transmitted-diseases-stds/symptoms-causes/syc-20351240"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    🏥 Mayo Clinic
+                </a>
+            
+        }
+
+    };
+
+
+    function openModal(type) {
+
+        const item = contents[type];
+
+        if (!item) return;
+
+        document.getElementById("modalTitle").textContent = item.title;
+        document.getElementById("modalContent").innerHTML = item.html;
+
+        document.getElementById("modal").classList.add("show");
+
+        document.body.style.overflow = "hidden";
+    }
+
+
+    function closeModal() {
+
+        document.getElementById("modal").classList.remove("show");
+
+        document.body.style.overflow = "";
+    }
+
+
+    function closeOutside(event) {
+
+        if (event.target.id === "modal") {
+            closeModal();
+        }
+    }
+
+
+    function openExternal(url) {
+
+        window.open(url, "_blank", "noopener,noreferrer");
+
+    }
+
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            closeModal();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
